@@ -15,6 +15,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Extract project from tgz
+        run: |
+          for f in *.tgz; do
+            [ -e "$f" ] && tar -xzf "$f"
+          done
+          ls -la
+
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
